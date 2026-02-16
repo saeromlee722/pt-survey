@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RARADIET 신규 PT 회원 사전 설문</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #e84393 50%, #d63384 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 배경 패턴 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveBackground 25s linear infinite;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.1), transparent 50%),
+                        radial-gradient(ellipse at bottom left, rgba(255,107,157,0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(40px, 40px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            padding: 0;
+            box-shadow: 0 40px 100px rgba(214, 51, 132, 0.25),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 헤더 섹션 */
+        .header {
+            text-align: center;
+            padding: 60px 50px 50px;
+            background: linear-gradient(180deg, #fff5f8 0%, #ffffff 100%);
+            border-bottom: 1px solid rgba(255, 107, 157, 0.1);
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b9d 0%, #e84393 50%, #d63384 100%);
+        }
+
+        .brand-logo {
+            margin-bottom: 24px;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .brand-logo img {
+            height: 100px;
+            width: auto;
+            filter: drop-shadow(0 8px 20px rgba(255, 107, 157, 0.2));
+        }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b9d 0%, #e84393 50%, #d63384 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #1a202c;
+            margin-bottom: 14px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* 폼 컨텐츠 */
+        .form-content {
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 55px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #1a202c;
+            margin-bottom: 28px;
+            padding: 20px 26px;
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe9f0 100%);
+            border-radius: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 4px 16px rgba(255, 107, 157, 0.12);
+            border-left: 5px solid #ff6b9d;
+            letter-spacing: -0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #1a202c;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .required {
+            color: #ff1744;
+            margin-left: 4px;
+            font-weight: 800;
+        }
+
+        .optional {
+            color: #a0aec0;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2.5px solid #f0f0f0;
+            border-radius: 16px;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+            background: #fafafa;
+            font-weight: 500;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            background: white;
+            box-shadow: 0 0 0 5px rgba(255, 107, 157, 0.08),
+                        0 8px 20px rgba(255, 107, 157, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border: 2.5px solid #f0f0f0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: #fafafa;
+            position: relative;
+        }
+
+        .radio-item:hover,
+        .checkbox-item:hover {
+            border-color: #ff6b9d;
+            background: #fff5f8;
+            transform: translateX(6px);
+            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.1);
+        }
+
+        .radio-item input[type="radio"],
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 14px;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #ff6b9d;
+        }
+
+        .radio-item span,
+        .checkbox-item span {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .radio-item input[type="radio"]:checked + span,
+        .checkbox-item input[type="checkbox"]:checked + span {
+            color: #ff6b9d;
+            font-weight: 800;
+        }
+
+        .radio-item:has(input:checked),
+        .checkbox-item:has(input:checked) {
+            border-color: #ff6b9d;
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe9f0 100%);
+            box-shadow: 0 6px 16px rgba(255, 107, 157, 0.18);
+        }
+
+        .radio-item:has(input:checked)::before,
+        .checkbox-item:has(input:checked)::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #ff6b9d 0%, #e84393 100%);
+            border-radius: 16px 0 0 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #e84393 50%, #d63384 100%);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 19px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-top: 50px;
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.35);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 45px rgba(255, 107, 157, 0.45);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            padding: 24px;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border-radius: 18px;
+            margin-top: 28px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 10px 28px rgba(72, 187, 120, 0.35);
+            animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message {
+            display: none;
+            padding: 24px;
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+            border-radius: 18px;
+            margin-top: 28px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 10px 28px rgba(245, 101, 101, 0.35);
+            animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .helper-text {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 9px;
+            font-weight: 500;
+        }
+
+        /* Progress indicator */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d 0%, #e84393 50%, #d63384 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 107, 157, 0.4);
+        }
+
+        /* 로딩 스피너 */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,.25);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.7s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                border-radius: 26px;
+            }
+
+            .header {
+                padding: 45px 30px 35px;
+            }
+
+            .brand-logo img {
+                height: 75px;
+            }
+
+            .brand-name {
+                font-size: 34px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .form-content {
+                padding: 35px 25px;
+            }
+
+            .section-title {
+                font-size: 19px;
+                padding: 16px 20px;
+            }
+
+            .radio-item:hover,
+            .checkbox-item:hover {
+                transform: none;
+            }
+        }
+
+        /* 카드 스타일 강화 */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            height: 300px;
+            background: linear-gradient(180deg, rgba(255,107,157,0.03) 0%, transparent 100%);
+            border-radius: 32px 32px 0 0;
+            pointer-events: none;
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="brand-logo">
+                <!-- 로고 이미지를 여기에 넣으세요 -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ff6b9d'/%3E%3Cstop offset='100%25' style='stop-color:%23e84393'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='30,10 70,10 90,30 90,70 70,90 30,90 10,70 10,30' fill='%23ffe9f0' stroke='url(%23grad)' stroke-width='3'/%3E%3Ctext x='50' y='45' font-family='Arial,sans-serif' font-size='32' font-weight='bold' fill='url(%23grad)' text-anchor='middle'%3ERA%3C/text%3E%3Ctext x='50' y='75' font-family='Arial,sans-serif' font-size='32' font-weight='bold' fill='url(%23grad)' text-anchor='middle'%3ERA%3C/text%3E%3Ctext x='100' y='90' font-family='Arial,sans-serif' font-size='20' font-weight='bold' fill='%232d3748'%3E라라어트%3C/text%3E%3C/svg%3E" alt="RARADIET 로고">
+            </div>
+            <div class="brand-name">RARADIET</div>
+            <h1>신규 PT 회원 사전 설문</h1>
+            <p class="subtitle">정확한 칼로리 추정과 맞춤 프로그램 구성을 위한 설문입니다</p>
+        </div>
+
+        <div class="form-content">
+            <form id="surveyForm">
+            <!-- 기본 정보 -->
+            <div class="section">
+                <div class="section-title">📋 기본 정보</div>
+                
+                <div class="form-group">
+                    <label>이름 <span class="required">*</span></label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>나이 <span class="required">*</span></label>
+                    <input type="number" name="age" required min="1" max="120">
+                </div>
+
+                <div class="form-group">
+                    <label>성별 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="gender" value="남성" required>
+                            <span>남성</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="gender" value="여성" required>
+                            <span>여성</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>키 (cm) <span class="required">*</span></label>
+                    <input type="number" name="height" required step="0.1" min="100" max="250">
+                </div>
+
+                <div class="form-group">
+                    <label>몸무게 (kg) <span class="required">*</span></label>
+                    <input type="number" name="weight" required step="0.1" min="30" max="300">
+                </div>
+
+                <div class="form-group">
+                    <label>골격근량 (kg) <span class="optional">(선택사항)</span></label>
+                    <input type="number" name="muscle_mass" step="0.1">
+                    <p class="helper-text">인바디 측정 결과가 있으면 입력해주세요</p>
+                </div>
+
+                <div class="form-group">
+                    <label>체지방량 (kg) <span class="optional">(선택사항)</span></label>
+                    <input type="number" name="body_fat" step="0.1">
+                    <p class="helper-text">인바디 측정 결과가 있으면 입력해주세요</p>
+                </div>
+            </div>
+
+            <!-- 목표 및 활동량 -->
+            <div class="section">
+                <div class="section-title">🎯 목표 및 활동량</div>
+
+                <div class="form-group">
+                    <label>PT 목표 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="goal" value="체중 감량" required>
+                            <span>체중 감량</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="goal" value="체중 유지" required>
+                            <span>체중 유지</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="goal" value="체중 증량" required>
+                            <span>체중 증량</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="goal" value="체형 개선(리컴프)" required>
+                            <span>체형 개선 (리컴프)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>활동지수 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="activity_level" value="거의 움직이지 않음" required>
+                            <span>거의 움직이지 않음 (주로 앉아서 생활, 운동 안함)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="activity_level" value="가벼운 활동" required>
+                            <span>가벼운 활동 (주 1-2회 가벼운 운동 또는 활동적인 직업)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="activity_level" value="보통 활동" required>
+                            <span>보통 활동 (주 3-4회 운동 또는 서서 일하는 직업)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="activity_level" value="활발한 활동" required>
+                            <span>활발한 활동 (주 5-6회 운동 또는 육체노동)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="activity_level" value="매우 활발함" required>
+                            <span>매우 활발함 (매일 강도 높은 운동 또는 운동선수)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>운동 경험</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="exercise_experience" value="없음">
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="exercise_experience" value="3개월 미만">
+                            <span>3개월 미만</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="exercise_experience" value="3개월~6개월">
+                            <span>3개월 ~ 6개월</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="exercise_experience" value="6개월~1년">
+                            <span>6개월 ~ 1년</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="exercise_experience" value="1년 이상">
+                            <span>1년 이상</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 건강 상태 -->
+            <div class="section">
+                <div class="section-title">🏥 건강 상태</div>
+
+                <div class="form-group">
+                    <label>건강 상태 (복수선택 가능)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="health_conditions" value="해당 없음">
+                            <span>해당 없음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="health_conditions" value="당뇨">
+                            <span>당뇨</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="health_conditions" value="갑상선 질환">
+                            <span>갑상선 질환</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="health_conditions" value="고혈압">
+                            <span>고혈압</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="health_conditions" value="고지혈증">
+                            <span>고지혈증</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>기타 건강 상태</label>
+                    <input type="text" name="health_conditions_other" placeholder="기타 건강 상태가 있다면 입력해주세요">
+                </div>
+
+                <div class="form-group">
+                    <label>현재 복용 중인 약물이 있나요?</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="medication" value="아니오">
+                            <span>아니오</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="medication" value="예">
+                            <span>예</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="medicationDetailsGroup" style="display: none;">
+                    <label>약물명을 입력해주세요</label>
+                    <input type="text" name="medication_details" placeholder="복용 중인 약물명">
+                </div>
+            </div>
+
+            <!-- 식습관 -->
+            <div class="section">
+                <div class="section-title">🍽️ 식습관</div>
+
+                <div class="form-group">
+                    <label>식이 제한사항 (복수선택 가능)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="dietary_restrictions" value="없음">
+                            <span>없음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="dietary_restrictions" value="유제품 불내증">
+                            <span>유제품 불내증</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="dietary_restrictions" value="채식주의">
+                            <span>채식주의</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>특정 식품 알레르기 또는 기타 제한사항</label>
+                    <input type="text" name="dietary_restrictions_other" placeholder="있다면 입력해주세요">
+                </div>
+
+                <div class="form-group">
+                    <label>평소 하루 몇 끼를 드시나요?</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="meals_per_day" value="1끼">
+                            <span>1끼</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="meals_per_day" value="2끼">
+                            <span>2끼</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="meals_per_day" value="3끼">
+                            <span>3끼</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="meals_per_day" value="4끼 이상">
+                            <span>4끼 이상</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>외식 빈도</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="eating_out_frequency" value="거의 안함 (주 0회)">
+                            <span>거의 안함 (주 0회)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="eating_out_frequency" value="주 1-2회">
+                            <span>주 1-2회</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="eating_out_frequency" value="주 3-4회">
+                            <span>주 3-4회</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="eating_out_frequency" value="주 5회 이상">
+                            <span>주 5회 이상</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 생활 패턴 -->
+            <div class="section">
+                <div class="section-title">💤 생활 패턴</div>
+
+                <div class="form-group">
+                    <label>평균 수면 시간</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="sleep_hours" value="5시간 이하">
+                            <span>5시간 이하</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="sleep_hours" value="5-6시간">
+                            <span>5-6시간</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="sleep_hours" value="6-7시간">
+                            <span>6-7시간</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="sleep_hours" value="7-8시간">
+                            <span>7-8시간</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="sleep_hours" value="8시간 이상">
+                            <span>8시간 이상</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 습관 및 루틴 파악 -->
+            <div class="section">
+                <div class="section-title">✅ 습관 및 루틴 파악</div>
+
+                <div class="form-group">
+                    <label>🍴 식습관 (해당되는 항목을 모두 선택해주세요)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="폭식을 자주 하는 편">
+                            <span>폭식을 자주 하는 편</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="식사 시간이 불규칙함">
+                            <span>식사 시간이 불규칙함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="제때 배고픔을 느끼지 못함">
+                            <span>제때 배고픔을 느끼지 못함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="식욕이 없는 편">
+                            <span>식욕이 없는 편</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="소화가 잘 안됨 (더부룩함/속쓰림)">
+                            <span>소화가 잘 안됨 (더부룩함/속쓰림)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="야식을 자주 먹음 (주 3회 이상)">
+                            <span>야식을 자주 먹음 (주 3회 이상)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="식사 속도가 빠름 (10분 이내)">
+                            <span>식사 속도가 빠름 (10분 이내)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="물을 잘 안 마심 (하루 1L 미만)">
+                            <span>물을 잘 안 마심 (하루 1L 미만)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="단 음식/음료를 자주 섭취함">
+                            <span>단 음식/음료를 자주 섭취함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="배달음식/가공식품을 자주 먹음 (주 4회 이상)">
+                            <span>배달음식/가공식품을 자주 먹음 (주 4회 이상)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="아침을 거의 안 먹음">
+                            <span>아침을 거의 안 먹음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="과일/채소 섭취가 적음">
+                            <span>과일/채소 섭취가 적음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="식사를 거르는 경우가 많음">
+                            <span>식사를 거르는 경우가 많음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="스트레스받으면 먹는 편">
+                            <span>스트레스받으면 먹는 편</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="eating_habits" value="해당 없음">
+                            <span>해당 없음</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>💪 운동습관 (해당되는 항목을 모두 선택해주세요)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="하루 대부분 앉아서 생활함">
+                            <span>하루 대부분 앉아서 생활함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="운동 시간/요일이 불규칙함">
+                            <span>운동 시간/요일이 불규칙함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="운동 전후 스트레칭을 안 함">
+                            <span>운동 전후 스트레칭을 안 함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="걷는 시간이 적음 (하루 30분 미만)">
+                            <span>걷는 시간이 적음 (하루 30분 미만)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="운동을 작심삼일로 끝내는 경우가 많음">
+                            <span>운동을 작심삼일로 끝내는 경우가 많음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="운동 후 회복/휴식이 부족함">
+                            <span>운동 후 회복/휴식이 부족함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="계단보다 엘리베이터/에스컬레이터 이용">
+                            <span>계단보다 엘리베이터/에스컬레이터 이용</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="주말에는 거의 안 움직임">
+                            <span>주말에는 거의 안 움직임</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="운동 강도 조절이 어려움">
+                            <span>운동 강도 조절이 어려움</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="exercise_habits" value="해당 없음">
+                            <span>해당 없음</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>😴 생활습관 (해당되는 항목을 모두 선택해주세요)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="수면 시간이 불규칙함">
+                            <span>수면 시간이 불규칙함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="잠들기 어려움 (30분 이상 소요)">
+                            <span>잠들기 어려움 (30분 이상 소요)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="자다가 자주 깸">
+                            <span>자다가 자주 깸</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="아침에 일어나기 힘듦 (개운하지 않음)">
+                            <span>아침에 일어나기 힘듦 (개운하지 않음)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="자정 이후에 잠드는 경우가 많음">
+                            <span>자정 이후에 잠드는 경우가 많음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="배변이 불규칙함 (3일 이상 안 하거나 하루 3회 이상)">
+                            <span>배변이 불규칙함 (3일 이상 안 하거나 하루 3회 이상)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="변비가 있음">
+                            <span>변비가 있음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="설사를 자주 함">
+                            <span>설사를 자주 함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="복부 팽만감/가스가 자주 참">
+                            <span>복부 팽만감/가스가 자주 참</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="스트레스가 많은 편">
+                            <span>스트레스가 많은 편</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="음주를 자주 함 (주 3회 이상)">
+                            <span>음주를 자주 함 (주 3회 이상)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="흡연을 함">
+                            <span>흡연을 함</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="카페인을 과다 섭취함 (하루 3잔 이상)">
+                            <span>카페인을 과다 섭취함 (하루 3잔 이상)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="스마트폰 사용 시간이 많음 (하루 4시간 이상)">
+                            <span>스마트폰 사용 시간이 많음 (하루 4시간 이상)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="취미/여가 시간이 거의 없음">
+                            <span>취미/여가 시간이 거의 없음</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="만성 피로감을 느낌">
+                            <span>만성 피로감을 느낌</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="lifestyle_habits" value="해당 없음">
+                            <span>해당 없음</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">제출하기</button>
+
+            <div class="success-message" id="successMessage">
+                ✨ 설문이 성공적으로 제출되었습니다! 곧 연락드리겠습니다.
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                😢 제출 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 스크롤 프로그레스 바
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // 약물 복용 여부에 따라 상세 입력란 표시/숨김
+        document.querySelectorAll('input[name="medication"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const detailsGroup = document.getElementById('medicationDetailsGroup');
+                if (this.value === '예') {
+                    detailsGroup.style.display = 'block';
+                } else {
+                    detailsGroup.style.display = 'none';
+                }
+            });
+        });
+
+        // 폼 제출 처리
+        document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // 버튼 비활성화 및 로딩 표시
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '제출 중<span class="spinner"></span>';
+            
+            // 메시지 숨김
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            // 폼 데이터 수집
+            const formData = new FormData(this);
+            const data = {};
+            
+            // 일반 필드 처리
+            for (let [key, value] of formData.entries()) {
+                if (!data[key]) {
+                    data[key] = value;
+                }
+            }
+            
+            // 복수선택 필드 처리 (checkbox)
+            const checkboxGroups = ['health_conditions', 'dietary_restrictions', 'eating_habits', 'exercise_habits', 'lifestyle_habits'];
+            checkboxGroups.forEach(groupName => {
+                const checked = Array.from(document.querySelectorAll(`input[name="${groupName}"]:checked`))
+                    .map(cb => cb.value);
+                data[groupName] = checked.join(', ');
+            });
+
+            // 타임스탬프 추가
+            data.timestamp = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+
+            try {
+                // 여기에 Google Apps Script Web App URL을 넣으세요
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbw0d2TNlarwvSygfuhb1WdyuW_lNU19Lgq-kv3wj-hVTd6k-HuHHvSYvB3bWDMqCcq65A/exec';
+                
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                    headers: {
+                        'Content-Type': 'text/plain',
+                    },
+                    mode: 'no-cors'
+                });
+
+                // 성공 메시지 표시
+                successMessage.style.display = 'block';
+                this.reset();
+                
+                // 페이지 상단으로 스크롤
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // 3초 후 성공 메시지 숨김
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } finally {
+                // 버튼 활성화
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '제출하기';
+            }
+        });
+    </script>
+</body>
+</html>
